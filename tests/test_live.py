@@ -10,6 +10,7 @@ create a backup, poll the job, download it to a temp file, then delete it.
 
 import asyncio
 import os
+import tempfile
 
 import pytest
 from fastmcp import Client
@@ -28,7 +29,7 @@ pytestmark = [
 @pytest.fixture(autouse=True)
 def configure_client():
     profilarr_mcp._client = profilarr_mcp.build_client(os.environ["PROFILARR_URL"], os.environ["PROFILARR_API_KEY"])
-    profilarr_mcp.TEMP_DIR = os.environ.get("PROFILARR_TEMP_DIR", "/tmp")
+    profilarr_mcp.TEMP_DIR = os.environ.get("PROFILARR_TEMP_DIR", tempfile.gettempdir())
     yield
 
 

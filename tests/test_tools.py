@@ -193,7 +193,7 @@ async def test_15_download_backup_writes_temp_file(server, recorder):
     result = await call(server, "profilarr_download_backup", filename="backup-test.tar.gz")
     assert recorder.method == "GET"
     assert recorder.url.path == "/api/v1/backups/backup-test.tar.gz"
-    assert result.data["path"] == "/tmp/backup-test.tar.gz"
+    assert result.data["path"] == os.path.join("/tmp", "backup-test.tar.gz")
     assert result.data["size"] == 9
 
 
